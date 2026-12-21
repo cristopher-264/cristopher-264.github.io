@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Machining Acoustics — Cristopher Miranda</title>
-<meta name="description" content="Data collection, analysis, and interpretations of acoustic response for various machining parameters.">
+<meta name="description" content="Data collection, analysis, and interpretations of acoustic response and surface quality for various machining parameters.">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -24,12 +24,64 @@
 
   <h1>Machining Acoustics</h1>
   <p class="lede">Measurement and instrumentation project (2.671) to determine whether acoustics can be used to predict surface quality.</p>
-  <small class="meta">2026 · 2.671 · Signal Processing · FFT</small>
+  <small class="meta">2026 · 2.671 · Signal Processing · Manual Machining · FFT</small>
 
   <img class="hero-image" src="../images/machining-acoustics-thumb.jpg" alt="Machining Acoustics">
 
   <div class="prose">
-    <p class="note"> ok
+      This page describes my project for MIT course 2.671, Measurement & Instrumentation. This 12-unit course teaches students about
+      the basics of how to run an experiment, from data collection to statistical analysis, and data interpretation. Beyond the lectures and labs, we also 
+      complete a semester long project called Go Forth and Measure where we create an experiment and implement these concepts to a real world system. My 
+      project centered around machining acoustics, specifically whether acoustic features such as brightness, loudness, or between-harmonic energy could be 
+      used to predict surface quality of machined aluminum parts during a slotting operation on a manual mill. The following is the abstract for my paper:
+
+  </div>
+  <div class = "prose">
+      Machining parameters such as spindle speed and feed rate dictate cutting tool interactions with
+      the workpiece, which impacts surface roughness and creates acoustic emissions. To determine
+      whether these emissions can predict surface quality, a microphone was used to record acoustic
+      signals while parts were machined at various spindle speeds and feed rates on a manual milling
+      machine. A profilometer was then used to measure the surface quality (Ra) of each machined
+      surface. It was found that the spindle speed and feed rate exhibited a statistically significant effect
+      on the Ra. Across all 60 trials, Ra increased linearly with chip load at (0.326 ± 0.033) μm per
+      thousandth of an inch per tooth (95% confidence interval, R² = 0.87). This result indicates that
+      machinists should decrease chip load to reduce surface roughness. Acoustic features including
+      loudness and spectral centroid (brightness) exhibit weak pooled correlations with surface
+      roughness, although the sign of the correlation is not consistent across spindle speed or feed rate
+      groups. Machinists should proceed with caution when using these acoustic features to predict
+      surface roughness within the spindle speed and feed ranges tested.
+  </div>
+  
+  <div class="prose">
+    <img class="hero-image" src="../images/machining-acoustics-1.png" alt="Machining Acoustics">
+    <p class="note"> Figure 1: Schematic of the setup used for this experiment.
+
+  </div>
+
+    <div class="prose">
+    <img class="hero-image" src="../images/machining-acoustics-2.png" alt="Machining Acoustics">
+    <p class="note"> Figure 2: Sample recording of a trial at 2250 RPM and 10 IPM. The audio recording includes
+    periods before, during, and after machining. External disturbances resulting in brief spikes in
+    amplitude were caused by chip collisions with the microphone, or background noise in the
+    machine shop such as an air hose burst
+
+  </div>
+
+
+  <div class="prose">
+    <img class="hero-image" src="../images/machining-acoustics-3.png" alt="Machining Acoustics">
+    <p class="note"> Figure 3: Plot of the measured surface roughness (Ra) against the chip load. Small markers
+    represent the mean Ra for a single trial. Large markers represent the mean Ra between trials for
+    the same set of machining parameters, with one standard deviation error bars. The linear fit for
+    Ra versus chip load for all 60 trials is expressed by the function 𝑅𝑎 = (0.326 ± 0.033) 𝜇𝑚 /
+    0.001"𝑡𝑜𝑜𝑡ℎ ∙ 𝑥 + (0.141 ± 0.086)𝜇𝑚, with the shaded grey region indicating the 95% confidence interval.
+    The linear model for this relationship is statistically significant at 95% confidence level.
+
+  </div>
+  <div class = "prose">
+      The links below contain my final paper and poster if you'd like to take a deeper look at the literature review, methods, results, or conclusions. 
+      <p><a href="../files/2671-final-paper.pdf">Final Paper (PDF) ↗</a></p>
+      <p><a href="../files/2671-final-poster.pdf">Final Poster (PDF) ↗</a></p>    
   </div>
 
 </main>
