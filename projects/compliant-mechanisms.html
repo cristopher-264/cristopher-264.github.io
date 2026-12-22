@@ -35,16 +35,16 @@
       <div class="prose">
         <h3>MPS1 Overview</h3>
         <p>MPS1 was the first mechanical problem set assigned for MIT course 2.145. The purpose of this assignment was to understand the principles
-          of exact constraint by designing a thermal isolation mount for optical components on satellites that is exactly constrained. Working in a 3D
-          world, this means that there must be six constraints (three translations, three rotations). However, the unique thermal environment of space
+          of exact constraint by designing a thermal isolation mount for optical components on satellites that is properly constrained. Working in a 3D
+          world, this means that there must be six constraints (three translations, three rotations). The thermal environment of space
           where satellites cycle between extreme hot and cold temperatures means that components will thermally expand and contract, which makes the
-          design more challenging. From here, my team and I created functional requirements related to stiffness, concentricity, and footprint (shown in report below).
+          placement of constraints more challenging. From here, my team and I created functional requirements related to stiffness, concentricity, and footprint (shown in report below).
         </p>
 
         <h3>Design/Modeling</h3>
         <p>Achieving exact constraint for a 6 DoF plate means adding six constraints. One important challenge here is understanding what a constraint really is,
-          and how to implement that constraint using flexures. A flexible beam element constrains an object differently depending on the ratio of its length
-          and width. At a 1:1 ratio, this flexure constrains a single degree of freedom, but at higher ratios, as many as three degrees of freedom are constrained
+          and how to implement that constraint using flexures. A flexible beam element constrains an object differently depending on the ratio of its width 
+          and depth. At a 1:1 ratio, this flexure constrains a single degree of freedom, but at higher ratios, as many as three degrees of freedom are constrained
           by a single flexure. With the original design I used (6 blade flexures without 1:1 ratios), our device was overconstrained with 18 total constraints. The final
           method of constraint uses six line constraints, which are 0.25" x 0.25" beams that form three sets of triangles, as seen above.
         </p>
@@ -58,7 +58,7 @@
         <h3>Testing</h3>
         <p>Testing allowed our team to check our modeling and verify all functional requirements were met. Our team used a force gauge and micrometer to verify force/displacement (stiffness)
           in the relevant directions. Additionally, we stacked two MIT ID cards between the flexures and plate to simulate the thermal expansion. From here, we measured concentricity by dropping
-          a drill bit between the top and bottom center holes and verifying that they remain concentric. Although all functional requirements were met, the lateral stiffness was higher than anticipated.
+          a drill bit between the top and bottom center holes and verifying that they remain concentric after the cards were inserted. Although all functional requirements were met, the lateral stiffness was higher than anticipated.
           This was attributed to not accounting for the axial stiffness component of the beams, which were modeled as being purely in bending.
         </p>
         <img class="hero-image" src="../images/compliant-mechanisms-mps1-testing.png" alt="MPS1 testing setup with force gauge and micrometer">
@@ -89,9 +89,11 @@
         </p>
 
         <h3>Design/Modeling</h3>
-        <p>To find the pitch for the screw, we used the formula p = r · tan(ψ), where p is the pitch, r is the distance to the axis of rotation, and ψ is the angle from that axis. Like
+        <p>To find the pitch for the screw, we used the formula p = r · tan(ψ), where p is the pitch, r is the distance to the axis of rotation for each constraint, and ψ is the angle from that axis for each constraint. 
+          Because 4/5 constraint here pass through the center of rotation (r=0), only the fifth will have a pitch. Like
           the previous problem set, the stiffness of each beam was calculated using a fixed-guided approximation. However, learning from our mistakes, the axial component was included as well.
-          This gave much more realistic and accurate (from testing) lateral stiffnesses. My personal responsibilities included modeling the lateral stiffness, and testing the stiffness + pitch.
+          This gave much more realistic and accurate (from testing) lateral stiffnesses. One important flaw in our original modeling was that the off-axis flexure providing the screw motion was modeled
+          as being in axial loading, when it turned out to be mostly in bending, reducing stiffness considerably. My personal responsibilities included modeling the lateral stiffness, and testing the stiffness + pitch.
         </p>
         <img class="hero-image" src="../images/compliant-mechanisms-mps2.png" alt="MPS2 compliant mechanism prototype">
 
@@ -128,7 +130,7 @@
           involved creating a handheld device capable of holding an egg from either axis, without breaking it, and holding that egg over the professor's head. From the
           very first requirement, it is clear that this device would need to actuate over a large range of motion, whereas the previous devices dealt with just a few mm
           of motion. As it turns out, flexible beams can be modeled as rigid beams connected by torsional springs through a framework known as pseudo rigid body modeling
-          (PRBM) which was developed by Larry Howell at BYU. By replacing the compliant members with rigid members, we can use hundreds of years of modeling to extract simple,
+          (PRBM) which was developed by Larry Howell at BYU. By replacing the compliant members with rigid members, we can use hundreds of years of well understood kinematic modeling to extract simple,
           useful, and accurate predictions for the motions of flexures over large displacements.
         </p>
 
