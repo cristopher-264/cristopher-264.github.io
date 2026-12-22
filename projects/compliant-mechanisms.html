@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compliant Mechanisms — Cristopher Miranda</title>
-<meta name="description" content="Series of compliant mechanisms (flexures) designed for MIt course 2.145.">
+<meta name="description" content="Series of compliant mechanisms (flexures) designed for MIT course 2.145.">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -22,16 +22,190 @@
 
   <a class="back" href="../index.html">← All projects</a>
 
-  <h1>Satellite Optical Mount</h1>
-  <p class="lede">Compliant device designed to fully constrain optical components on satellites while accomodating thermal expansion.</p>
-  <small class="meta">2026 · MPS1 · OnShape · Bandsaw · Lasercutter</small>
+  <details class="mps-drawer" id="mps1">
+    <summary>
+      <h2>Satellite Optical Mount (MPS1)</h2>
+      <span class="lede">Compliant device designed to fully constrain optical components on satellites while accommodating thermal expansion.</span>
+      <small class="meta">2026 · MPS1 · OnShape · Bandsaw · Laser cutter · Excel · Click to expand</small>
+    </summary>
 
-  <img class="hero-image" src="../images/compliant-mechanisms-thumb.jpg" alt="Compliant Mechanisms">
+    <div class="mps-drawer-content">
+      <img class="hero-image" src="../images/compliant-mechanisms-mps1-iso.png" alt="MPS1 isometric compliant mechanism mount">
 
-  <div class="prose">
-    <p class="note"> imma add more here
+      <div class="prose">
+        <h3>MPS1 Overview</h3>
+        <p>MPS1 was the first mechanical problem set assigned for MIT course 2.145. The purpose of this assignment was to understand the principles
+          of exact constraint by designing a thermal isolation mount for optical components on satellites that is exactly constrained. Working in a 3D
+          world, this means that there must be six constraints (three translations, three rotations). However, the unique thermal environment of space
+          where satellites cycle between extreme hot and cold temperatures means that components will thermally expand and contract, which makes the
+          design more challenging. From here, my team and I created functional requirements related to stiffness, concentricity, and footprint (shown in report below).
+        </p>
+
+        <h3>Design/Modeling</h3>
+        <p>Achieving exact constraint for a 6 DoF plate means adding six constraints. One important challenge here is understanding what a constraint really is,
+          and how to implement that constraint using flexures. A flexible beam element constrains an object differently depending on the ratio of its length
+          and width. At a 1:1 ratio, this flexure constrains a single degree of freedom, but at higher ratios, as many as three degrees of freedom are constrained
+          by a single flexure. With the original design I used (6 blade flexures without 1:1 ratios), our device was overconstrained with 18 total constraints. The final
+          method of constraint uses six line constraints, which are 0.25" x 0.25" beams that form three sets of triangles, as seen above.
+        </p>
+        <p>To model stiffness for this device, each flexure/constraint was modeled as a fixed-guided beam with stiffness EI/L^3. An Excel sheet with material properties, dimensions,
+          and failure modes was used to parametrize lateral stiffness as the thickness, quantity, and angle of the beams was changed. In the vertical direction, buckling will dominate.
+          The critical force was derived using Johnson buckling criteria based on the slenderness ratio. Thermal expansion was modeled assuming a temperature change of 100°C for an aluminum
+          plate. Given the hand loads we expected from handling, we did not expect to exceed the stress margins in any loading scenario. My personal responsibilities included modeling lateral stiffness,
+          and manufacturing the device.
+        </p>
+
+        <h3>Testing</h3>
+        <p>Testing allowed our team to check our modeling and verify all functional requirements were met. Our team used a force gauge and micrometer to verify force/displacement (stiffness)
+          in the relevant directions. Additionally, we stacked two MIT ID cards between the flexures and plate to simulate the thermal expansion. From here, we measured concentricity by dropping
+          a drill bit between the top and bottom center holes and verifying that they remain concentric. Although all functional requirements were met, the lateral stiffness was higher than anticipated.
+          This was attributed to not accounting for the axial stiffness component of the beams, which were modeled as being purely in bending.
+        </p>
+        <img class="hero-image" src="../images/compliant-mechanisms-mps1-testing.png" alt="MPS1 testing setup with force gauge and micrometer">
+
+        <p>The link below contains the 1-page report with more information about analysis and testing results.</p>
+        <p><a href="../files/compliant-mecanisms-report1.pdf">MPS1 Write Up (PDF) ↗</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="mps-drawer" id="mps2">
+    <summary>
+      <h2>FACT: Screw Motion Mount (MPS2)</h2>
+      <span class="lede">Mechanism with a coupled rotation and translation (screw motion) designed using concepts from freedom and constraint topology (FACT).</span>
+      <small class="meta">2026 · MPS2 · OnShape · Bandsaw · Laser Cutter · Excel · Click to expand</small>
+    </summary>
+
+    <div class="mps-drawer-content">
+      <img class="hero-image" src="../images/compliant-mechanisms-mps2-iso.png" alt="MPS2 isometric screw motion mount">
+
+      <div class="prose">
+        <h3>MPS2 Overview</h3>
+        <p>Unlike MPS1, there is no cool real-world application for this device. RIP! Instead, the point of this project was to apply freedom and constraint topology, FACT,
+          which is a framework to apply constraints given the desired degrees of freedom. With the last device, using constraint theory, we thought in terms of blue lines
+          (constraints) and red lines (DoFs). As long as there were no red lines (i.e., the blue lines didn't intersect) we should be good, right? FACT teaches us that this is not always the best
+          way to look at the problem. Instead, you can use your desired DoFs to impose constraints in the correct way. For MPS2, the desired motion was a coupled rotation and translation (screw
+          motion).
+        </p>
+
+        <h3>Design/Modeling</h3>
+        <p>To find the pitch for the screw, we used the formula p = r · tan(ψ), where p is the pitch, r is the distance to the axis of rotation, and ψ is the angle from that axis. Like
+          the previous problem set, the stiffness of each beam was calculated using a fixed-guided approximation. However, learning from our mistakes, the axial component was included as well.
+          This gave much more realistic and accurate (from testing) lateral stiffnesses. My personal responsibilities included modeling the lateral stiffness, and testing the stiffness + pitch.
+        </p>
+        <img class="hero-image" src="../images/compliant-mechanisms-mps2.png" alt="MPS2 compliant mechanism prototype">
+
+        <h3>Testing</h3>
+        <p>Testing here involved using a force gauge and micrometer to find the average stiffness in each axis. Additionally, a phone was put on the top of the stage to measure the rotation of
+          that stage versus displacement, i.e., the pitch. All functional requirements for this project were met! However, there was high uncertainty in the value for our pitch as the gyro we used
+          for the angle had a resolution of 20-30% of the desired angle. Additionally, some tests ended in failure as a CAD/fabrication error resulted in a missing fillet. When we actuated the screw
+          by 20mm laterally, stress built up on this corner and the device broke. See below! Fixing this issue by adding the fillet resulted in no failures at full actuation.
+        </p>
+
+        <div class="videos">
+          <iframe loading="lazy" src="https://www.youtube.com/embed/fGHDYZ-9_LU" title="MPS2 Failure because we forgot a fillet... lol" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube.com/embed/d4TTeCZknvo" title="MPS2 pitch verification using dial indicator, force gauge, and iphone gyro" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p>The link below contains the 1-page report with more information about analysis and testing results.</p>
+        <p><a href="../files/compliant-mechanisms-report2.pdf">MPS2 Write Up ↗</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="mps-drawer" id="mps3">
+    <summary>
+      <h2>Compliant Egg Gripper (MPS3)</h2>
+      <span class="lede">Handheld compliant device designed to hold an egg without breaking it, modeled using pseudo rigid body modeling (PRBM).</span>
+      <small class="meta">2026 · MPS3 · OnShape · Waterjet · 3D Printer · Excel · Click to expand</small>
+    </summary>
+
+    <div class="mps-drawer-content">
+      <img class="hero-image" src="../images/compliant-mechanisms-mps3-iso.png" alt="MPS3 isometric egg gripper">
+
+      <div class="prose">
+        <h3>MPS3 Overview</h3>
+        <p>By this point in the semester, I felt like a pro working with flexures. Little did I know the best was yet to come! Enter, MPS3. This problem set
+          involved creating a handheld device capable of holding an egg from either axis, without breaking it, and holding that egg over the professor's head. From the
+          very first requirement, it is clear that this device would need to actuate over a large range of motion, whereas the previous devices dealt with just a few mm
+          of motion. As it turns out, flexible beams can be modeled as rigid beams connected by torsional springs through a framework known as pseudo rigid body modeling
+          (PRBM) which was developed by Larry Howell at BYU. By replacing the compliant members with rigid members, we can use hundreds of years of modeling to extract simple,
+          useful, and accurate predictions for the motions of flexures over large displacements.
+        </p>
+
+        <h3>Design/Modeling</h3>
+        <p>PRBM was essential to accurate calculation of motion and stress for this project. Some ideas our team created for this gripper included a crab claw, four-bar linkage, and
+          a collapsing rhombus. In the end, we decided that the design with maximum actuation would be a double four-bar linkage. With two four bars, the actuation is doubled! The flexures
+          that make up this four bar had to balance the energy stored in the beam against the displacement imposed upon it. Between a long slender beam and a thick beam with flexure hinges
+          at the ends, the motion is relatively similar, but because the long beams are more compliant and store energy over a greater length than the hinges, they proved ideal for the large actuation range
+          needed here. Additionally, in order for the motion of the four bar to translate into a clamping force on the egg, the four bar had to start off at an angle. If this angle were too steep, stress in the
+          beams is minimal at full actuation, but that actuation range is significantly reduced. A shallower angle gives great actuation, but you have to watch out that the stress doesn't exceed
+          the margins you set. My personal responsibilities for this project included creating FRs, modeling the four-bar, creating prototypes, and testing.
+        </p>
+        <img class="hero-image" src="../images/compliant-mechanisms-mps3.png" alt="MPS3 compliant gripper design">
+
+        <h3>Testing</h3>
+        <p>MPS3 was created using a single sheet of ABS on a waterjet. Additionally, to verify that our mechanisms actuate as we claim, we cut out the links predicted by PRBM and attached them
+          to show that it actuates properly even with rigid members overlayed. Testing here involved much of the same as before to find stiffness in various directions, but also real eggs
+          to show that our device works! Fortunately, we were able to grip an egg even with the stiff PLA prototypes, but gripping was sometimes inconsistent with the actual device because of how compliant it was
+          perpendicular to the gripping direction, causing the jaws gripping the egg to twist. I solved this by adding a rigid member to couple the two jaws together and prevent them from rotating, even if they bend
+          together. The final test of our abilities was shown live in lecture as we lifted an egg over a person. Prof. Culpepper challenged our team even further by making us grab the egg from
+          a curved surface almost like a bowl. See below for cool pics and vids!
+        </p>
+        <img class="hero-image" src="../images/compliant-mechanisms-mps3-testing.JPG" alt="MPS3 testing with an egg">
+
+        <div class="videos">
+          <iframe loading="lazy" src="https://www.youtube.com/embed/N1f_k-VDHVE" title="MPS3 grabbing an egg!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube.com/embed/cgWINAcULoM" title="MPS3 actuation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+
+        <p>The link below contains the 1-page report with more information about analysis and testing results.</p>
+        <p><a href="../files/compliant-mechanisms-report3.pdf">MPS3 Write Up (PDF) ↗</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="mps-drawer" id="mps4">
+    <summary>
+      <h2>Reticle Stage Soft Stop Mechanism (MPS4)</h2>
+      <span class="lede">Monolithic compliant device that absorbs energy during a crash event, stiffness modeled using k-matrices.</span>
+      <small class="meta">2026 · MPS4 · OnShape · 3D Printer · Python · Click to expand</small>
+    </summary>
+
+    <div class="mps-drawer-content">
+      <img class="hero-image" src="../images/compliant-mechanisms-mps4-iso.png" alt="MPS4 isometric soft stop mechanism">
+
+      <div class="prose">
+        <h3>MPS4 Overview</h3>
+        <p>Unfortunately, all good things come to an end... This was the final problem set for 2.145, and probably the most difficult. The ask was to create
+          a soft stop that would prevent the need for maintenance on a lithography machine in the event of a crash of the reticle stage. One good way of going about this,
+          we learned, is using a series of springs. How do you model these springs? Use a stiffness matrix!
+        </p>
+
+        <h3>Design/Modeling</h3>
+        <p>For a single spring, with three degrees of freedom (two translations, one rotation) at each end, the resulting stiffness matrix is 6x6. Apply a transformation about the out
+          of plane axis, and this becomes generalized for any beam at any angle! When you combine springs,
+          the shared nodes will have the same displacement so the matrix will be appended on those locations. For example, a chevron '&lt;' shape that has two springs that share a node
+          at the center has a resulting matrix of 9x9, with all reactions at the center node being added.
+        </p>
+
+        <p>One strategy for maximizing energy storage is to get a decreasing non-linear stiffness. For a given force, this maximizes the area under the force vs displacement curve,
+          meaning energy stored is greatest. Our device goes about this by angling the beams. Initially, the beams are mostly in axial compression. At a critical point, the beams buckle
+          and stiffness decreases dramatically. This behavior is obtained by updating the angle used for the stiffness matrix after a small displacement, recalculating the stiffness, and repeating
+          through the desired motion. Importantly, ensuring this energy doesn't go right back into the reticle stage means including a retention method once the springs are actuated. We used a ratchet
+          which worked decently, but would be unsuitable for a real world implementation since it creates tiny debris as the pawl scratches the ratchet.
+        </p>
+
+        <h3>Testing</h3>
+        <p>The real test of success here was whether our device could absorb energy during a crash. To test this, we dropped objects from 1m, and observed how far they rebounded to understand
+          the energy storage. Additionally, we used the same methods as previous projects to find stiffness.</p>
+
+        <p>The link below contains the 1-page report with more information about analysis and testing results.</p>
+        <p><a href="../files/compliant-mechanisms-report4.pdf">MPS4 Write Up (PDF) ↗</a></p>
+      </div>
+    </div>
+  </details>
+
 </main>
-
 
 </body>
 </html>

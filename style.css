@@ -45,8 +45,17 @@ section p + p{ margin-top: 16px; }
 .back{ display: inline-block; margin-bottom: 40px; color: #6d685e; }
 .lede{ color: #6d685e; margin-top: 12px; }
 .meta{ margin-top: 12px; }
-.hero-image{ margin-top: 32px; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
-.prose{ margin-top: 40px; }
+.hero-image{
+  margin-top: 24px;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.prose{ margin-top: 32px; }
+.prose h3{ font-size: 1.05rem; margin-top: 28px; margin-bottom: 10px; }
+.prose h3:first-child{ margin-top: 0; }
 .prose p + p, .prose div + p{ margin-top: 20px; }
 .prose a{ text-decoration: underline; }
 .note{ color: #6d685e; }
@@ -56,7 +65,35 @@ section p + p{ margin-top: 16px; }
 .gallery img{ aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
 .gallery figcaption{ margin-top: 8px; font-size: 0.9rem; color: #6d685e; }
 
+/* Collapsible MPS sections */
+.mps-drawer{
+  border-top: 1px solid #d8d3c8;
+  padding: 24px 0;
+}
+.mps-drawer:last-of-type{
+  border-bottom: 1px solid #d8d3c8;
+}
+.mps-drawer > summary{
+  cursor: pointer;
+  list-style: none;
+}
+.mps-drawer > summary::-webkit-details-marker{
+  display: none;
+}
+.mps-drawer > summary h2{
+  margin-bottom: 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.mps-drawer[open] > summary{
+  margin-bottom: 16px;
+}
+.mps-drawer-content{
+  margin-top: 16px;
+}
+
 @media (max-width: 560px){
   .projects a, .gallery, #about{ grid-template-columns: 1fr; }
   #about img{ margin-bottom: 16px; }
+  .hero-image{ max-height: 55vh; }
 }
